@@ -17,7 +17,6 @@ export default function AdminCreateProductPage () {
     const getCategory = async () => {
         try {
             const res = await api.get('category/get-all')
-            // Antisipasi jika data dibungkus oleh backend ke dalam array langsung atau objek .data
             const cleanData = Array.isArray(res.data) ? res.data : (res.data?.data || [])
             setCategorys(cleanData)
         } catch (error) {
@@ -44,7 +43,6 @@ export default function AdminCreateProductPage () {
 
         try {
             const formData = new FormData()
-            // Menyesuaikan kunci body parameter dengan Prisma Controller backend Anda
             formData.append('name', name)
             formData.append('harga', harga.toString())
             formData.append('id_kategori', id_kategori)
@@ -52,7 +50,6 @@ export default function AdminCreateProductPage () {
             formData.append('description', description)
             formData.append('image', image)
 
-            // Mengirim data ke rute '/product' sesuai setelan index.js backend
             const res = await api.post('product/create', formData)
             showToast(res.data.message || "Product created successfully", 'success')
             router.push('/admin/product')

@@ -16,7 +16,7 @@ export default function UserCreateTransaksiPage () {
 
     const [id_kasir, setIdKasir] = useState('')
     const [id_produk, setIdProduk] = useState('')
-    const [jumlah, setJumlah] = useState(1)
+    const [jumlah, setJumlah] = useState(0)
     const [harga, setHarga] = useState(0)
     const [total, setTotal] = useState(0)
     const [metode_pembayaran, setMetodePembayaran] = useState('')
@@ -50,11 +50,8 @@ export default function UserCreateTransaksiPage () {
     }, [harga, jumlah])
 
     const handleProduct = (id: string) => {
-
         setIdProduk(id)
-
         const product = products.find(product => product.id == Number(id))
-
         if(product){
             setHarga(product.harga)
         }
@@ -63,10 +60,8 @@ export default function UserCreateTransaksiPage () {
     const onSubmit = async (e: React.SubmitEvent) => {
 
         e.preventDefault()
-        
 
         try {
-
             const body = {
                 id_kasir,
                 id_produk,
@@ -76,17 +71,12 @@ export default function UserCreateTransaksiPage () {
                 metode_pembayaran,
                 status
             }
-
             const res = await api.post('transaksi/create', body)
-
-            showToast(res.data.message, 'success')
-
             router.push('/user/transaksi')
-
-        } catch (error) {
-            console.log(error)
+            showToast(res.data.message, 'success')
+        } catch (error : any) {
+           showToast(error.response.data.message, 'danger')
         }
-
     }
 
     return (
@@ -97,15 +87,11 @@ export default function UserCreateTransaksiPage () {
                     <form onSubmit={onSubmit}>
                         <div className="mb-3">
                             <label className="form-label small fw-semibold">Produk</label>
-                            <select
-                                className="form-control"
+                            <select className="form-control"
                                 onChange={(e)=>handleProduct(e.target.value)}
                                 defaultValue=""
-                                required
                             >
-                                <option disabled value="">
-                                    Select Product
-                                </option>
+                                <option disabled value="">Pilih Produk</option>
                                 {products.map(product=>{
                                     return(
                                         <option
@@ -118,81 +104,77 @@ export default function UserCreateTransaksiPage () {
                                 })}
                             </select>
                         </div>
-                        <div className="mb-3">
-                            <label className="form-label small fw-semibold">Harga</label>
-                            <input
-                                type="number"
-                                className="form-control"
-                                value={harga}
-                                readOnly
-                            />
-                        </div>
-                        <div className="mb-3">
-                            <label className="form-label small fw-semibold">Jumlah</label>
-                            <input
-                                type="number"
-                                className="form-control"
-                                value={jumlah}
-                                onChange={(e)=>setJumlah(Number(e.target.value))}
-                            />
-                        </div>
-                        <div className="mb-3">
-                            <label className="form-label small fw-semibold">Total</label>
-                            <input
-                                type="number"
-                                className="form-control"
-                                value={total}
-                                readOnly
-                            />
-                        </div>
-                        <div className="mb-3">
-                            <label className="form-label small fw-semibold">Metode Pembayaran</label>
-                            <select
-                                className="form-control"
-                                onChange={(e)=>setMetodePembayaran(e.target.value)}
-                                defaultValue=""
-                            >
-                                <option disabled value="">
-                                    Select Payment
-                                </option>
-                                <option value="CASH">Cash</option>
-                                <option value="QRIS">QRIS</option>
-                            </select>
-                        </div>
-                        <div className="mb-3">
-                            <label className="form-label small fw-semibold">Status</label>
-                            <select className="form-control"
-                                onChange={(e)=>setStatus(e.target.value)}
-                                defaultValue=""
-                            >
-                                <option disabled value="">Select Status</option>
-                                <option value="BERHASIL">Berhasil</option>
-                                <option value="MENUNGGU">Menunggu</option>
-                                <option value="DIBATALKAN">Dibatalkan</option>
-                            </select>
-                        </div>
-                        <div className="mb-3">
-                            <label className="form-label small fw-semibold">Kasir
-                            </label>
-                            <select
-                                className="form-control"
-                                onChange={(e)=>setIdKasir(e.target.value)}
-                                defaultValue=""
-                            >
-                                <option disabled value="">Select Cashier</option>
-                                {users.map(user=>{
-                                    return(
-                                        <option
-                                            key={user.id}
-                                            value={user.id}
-                                        >
-                                            {user.username}
-                                        </option>
-                                    )
-                                })}
-                            </select>
-                        </div>
-                        <button type="submit" className="btn btn-primary">Save Transaction</button>
+                            <div className="mb-3">
+                                <label className="form-label small fw-semibold">Harga</label>
+                                <input
+                                    type="number"
+                                    className="form-control"
+                                    value={harga}
+                                    readOnly
+                                />
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label small fw-semibold">Jumlah Beli</label>
+                                <input
+                                    type="number"
+                                    className="form-control"
+                                    value={jumlah}
+                                    onChange={(e)=>setJumlah(Number(e.target.value))}
+                                />
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label small fw-semibold">Total Pembayaran</label>
+                                <input
+                                    type="number"
+                                    className="form-control"
+                                    value={total}
+                                    readOnly
+                                />
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label small fw-semibold">Metode Pembayaran</label>
+                                <select
+                                    className="form-control"
+                                    onChange={(e)=>setMetodePembayaran(e.target.value)}
+                                    defaultValue=""
+                                >
+                                    <option disabled value="">Pilih Pembayaran</option>
+                                    <option value="CASH">Cash</option>
+                                    <option value="QRIS">QRIS</option>
+                                </select>
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label small fw-semibold">Status</label>
+                                <select className="form-control"
+                                    onChange={(e)=>setStatus(e.target.value)}
+                                    defaultValue=""
+                                >
+                                    <option disabled value="">Status Pembayaran</option>
+                                    <option value="BERHASIL">BEHASIL</option>
+                                    <option value="MENUNGGU">MENUNGGU</option>
+                                    <option value="DIBATALKAN">DIBATALKAN</option>
+                                </select>
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label small fw-semibold">Kasir</label>
+                                <select className="form-control"
+                                    onChange={(e)=>setIdKasir(e.target.value)}
+                                    defaultValue=""
+                                >
+                                    <option disabled value="">Nama Kasir</option>
+                                    {users.map(user=>{
+                                        return(
+                                            <option
+                                                key={user.id}
+                                                value={user.id}
+                                            >
+                                                {user.username}
+                                            </option>
+                                        )
+                                    })}
+                                </select>
+                            </div>
+                        <button type="submit" className="btn btn-primary">Simpan</button>
                     </form>
                 </div>
             </div>

@@ -13,15 +13,12 @@ function EditFormContent() {
     const [name, setName] = useState('')
     const [description, setDescription] = useState('')
 
-    // 1. Mengambil detail kategori lama saat halaman dibuka
     const getCategoryDetail = async () => {
         try {
-            // PERBAIKAN: Menggunakan 'category' sesuai app.use di backend index.js
             const res = await api.get(`category/get/${id}`) 
             const data = res.data
             
             if (data) {
-                // Sesuai toleransi data backend Anda
                 setName(data.name || data.nama_kategori || '')
                 setDescription(data.description || '')
             }
@@ -32,20 +29,16 @@ function EditFormContent() {
 
     useEffect(() => {
         if (id) getCategoryDetail()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [id])
 
-    // 2. Fungsi untuk mengirimkan perubahan data ke backend
-    const onSubmit = async (e: React.FormEvent) => {
+    const onSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault()
         try {
-            // PERBAIKAN: Kirim sebagai JSON object langsung (lebih aman untuk text tanpa file)
             const updateData = {
                 name: name,
                 description: description
             }
 
-            // PERBAIKAN: URL menggunakan 'category/update/' dan method PUT sesuai router backend
             const res = await api.put(`category/update/${id}`, updateData)
             
             showToast(res.data.message || "Category updated successfully", 'success')
