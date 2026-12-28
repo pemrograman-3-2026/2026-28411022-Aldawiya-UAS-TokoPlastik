@@ -1,7 +1,6 @@
 'use client'
 
 import { api } from "@/lib/axios";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export interface ITransaksi {
@@ -27,12 +26,12 @@ export interface ITransaksi {
 
 export default function TransactionPage () {
 
-    const [transaksis, setTransaksis] = useState<ITransaksi[]>([])
+    const [transaksi, setTransaksi] = useState<ITransaksi[]>([])
 
     const getData = async () => {
         try {
             const res = await api.get('transaksi/get-all')
-            setTransaksis(res.data)
+            setTransaksi(res.data)
         } catch (error) {
            console.log(error)
         }
@@ -62,7 +61,7 @@ export default function TransactionPage () {
                 </thead>
 
                 <tbody>
-                    {transaksis.map(transaksi => {
+                    {transaksi.map(transaksi => {
                         return(
                             <tr key={transaksi.id}>
                                 <td>{transaksi.produk?.name}</td>

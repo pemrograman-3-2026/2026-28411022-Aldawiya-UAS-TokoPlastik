@@ -53,7 +53,7 @@ export default function CategoryPage () {
                 <thead>
                     <tr>
                         <td>Nama kategori</td>
-                        <td>Deskripsi</td>
+                        <td>Description</td>
                         <td>Aksi</td>
                     </tr>
                 </thead>

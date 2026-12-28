@@ -1,4 +1,4 @@
-import { LayoutDashboard, Projector, ShoppingBasket, ShoppingCart } from "lucide-react";
+import { LayoutDashboard, ShoppingBasket, ShoppingCart } from "lucide-react";
 
 export const userMenu = [
   { to: "/user", icon: LayoutDashboard, label: "Dashboard" },

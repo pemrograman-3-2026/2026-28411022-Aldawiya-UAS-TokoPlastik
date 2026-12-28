@@ -5,6 +5,14 @@ import { api } from "@/lib/axios"
 import React, { useState, useEffect, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 
+export default function EditCategoryPage() {
+    return (
+        <Suspense fallback={<div className="p-4">Memuat Form Edit...</div>}>
+            <EditFormContent />
+        </Suspense>
+    )
+}
+
 function EditFormContent() {
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -40,12 +48,11 @@ function EditFormContent() {
             }
 
             const res = await api.put(`category/update/${id}`, updateData)
-            
-            showToast(res.data.message || "Category updated successfully", 'success')
-            router.push('/admin/category') 
+            router.push('/admin/category')
+
+            showToast(res.data.message, 'success') 
         } catch (error: any) {
-            console.log(error)
-            showToast(error.response?.data?.message || "Gagal mengubah kategori", "danger")
+           showToast(error.response.data.message, 'danger')
         }
     }
 
@@ -87,10 +94,3 @@ function EditFormContent() {
     )
 }
 
-export default function EditCategoryPage() {
-    return (
-        <Suspense fallback={<div className="p-4">Memuat Form Edit...</div>}>
-            <EditFormContent />
-        </Suspense>
-    )
-}

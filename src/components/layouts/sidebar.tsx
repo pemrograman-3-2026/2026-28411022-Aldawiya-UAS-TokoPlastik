@@ -1,12 +1,14 @@
 'use client'
-import { Headset, LayoutDashboard, Projector } from "lucide-react";
+import { LayoutDashboard, ListSortDescending, ShoppingBasket, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { IMenu } from "../menu/admin.menu";
 
 const navItems = [
   { to: "/admin", icon: <LayoutDashboard/>, label: "Dashboard" },
-  { to: "/admin/category", icon: <Headset />, label: "Category" },
-  { to: "/admin/product", icon: <Projector />, label: "Product" },
+  { to: "/admin/category", icon: <ListSortDescending />, label: "Category" },
+  { to: "/admin/product", icon: <ShoppingBasket />, label: "Product" },
+  { to: "/admin/transaksi", icon: <ShoppingCart />, label: "Transaksi" }
+
 ];
 
 export default function Sidebar(

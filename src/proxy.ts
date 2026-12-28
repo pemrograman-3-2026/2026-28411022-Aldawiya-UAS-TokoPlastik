@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export type IRole = 'ADMIN' | 'USER'
 export interface IUser {
     username: string
-    role: IRole,
+    role: IRole
     no_telp: string
 }
 

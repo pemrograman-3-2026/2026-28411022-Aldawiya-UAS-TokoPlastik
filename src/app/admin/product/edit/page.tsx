@@ -5,6 +5,14 @@ import { api } from "@/lib/axios"
 import React, { useState, useEffect, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 
+export default function EditProductPage() {
+    return (
+        <Suspense fallback={<div className="p-4">Memuat Form Edit...</div>}>
+            <EditFormContent />
+        </Suspense>
+    )
+}
+
 function EditFormContent() {
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -20,7 +28,7 @@ function EditFormContent() {
 
     const getKategori = async () => {
         try {
-            const res = await api.get('kategori/get-all')
+            const res = await api.get('category/get-all')
             const cleanData = Array.isArray(res.data) ? res.data : (res.data?.data || [])
             setCategories(cleanData)
         } catch (error) {
@@ -65,12 +73,12 @@ function EditFormContent() {
             }
 
             const res = await api.put(`product/update/${id}`, formData)
+            router.push('/admin/product')
             
-            showToast(res.data.message || "Product updated successfully", 'success')
-            router.push('/admin/product') 
+            showToast(res.data.message, 'success')
+ 
         } catch (error: any) {
-            console.log("Error detail:", error.response?.data || error.message)
-            showToast(error.response?.data?.message || "Gagal mengubah produk", "danger")
+            showToast(error.response.data.message, 'danger')
         }
     }
 
@@ -166,10 +174,3 @@ function EditFormContent() {
     )
 }
 
-export default function EditProductPage() {
-    return (
-        <Suspense fallback={<div className="p-4">Memuat Form Edit...</div>}>
-            <EditFormContent />
-        </Suspense>
-    )
-}
